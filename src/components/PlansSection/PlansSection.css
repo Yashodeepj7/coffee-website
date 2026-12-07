@@ -12,15 +12,28 @@
 
 .billing-switch-wrap {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   background: var(--paper);
-  padding: 6px 18px;
+  padding: 8px 18px;
   border-radius: var(--radius-full);
   border: 1px solid var(--line);
   margin-top: 24px;
   font-size: 12px;
   font-weight: 600;
+  color: var(--muted);
+}
+
+.billing-switch-wrap > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.25s ease;
+}
+
+.billing-switch-wrap > span.billing-active {
   color: var(--ink);
 }
 
@@ -32,6 +45,11 @@
   padding: 3px 8px;
   border-radius: var(--radius-full);
   letter-spacing: 0.08em;
+}
+
+.billing-switch-wrap .save-pill-warm {
+  background: var(--caramel-light);
+  color: var(--caramel);
 }
 
 .toggle-switch {
@@ -114,12 +132,30 @@
   white-space: nowrap;
 }
 
+.plan-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .plan-type {
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--caramel);
+}
+
+.plan-discount-badge {
+  background: var(--green-light);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
 }
 
 .plan-card h3 {
@@ -142,7 +178,15 @@
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
+}
+
+.plan-price-original {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--muted);
+  text-decoration: line-through;
+  opacity: 0.8;
 }
 
 .plan-price-wrap strong {
@@ -155,6 +199,13 @@
 .plan-price-wrap span {
   color: var(--muted);
   font-size: 13px;
+}
+
+.plan-savings-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 6px;
 }
 
 .plan-interval-note {
@@ -181,4 +232,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+body.dark .billing-switch-wrap .save-pill,
+body.dark-theme .billing-switch-wrap .save-pill,
+body.dark .plan-discount-badge,
+body.dark-theme .plan-discount-badge,
+body.dark .plan-savings-note,
+body.dark-theme .plan-savings-note {
+  color: #8CC09B;
+}
+
+body.dark .billing-switch-wrap .save-pill-warm,
+body.dark-theme .billing-switch-wrap .save-pill-warm {
+  color: var(--caramel);
 }

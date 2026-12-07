@@ -169,8 +169,13 @@ export default function App() {
     triggerToast('Code SLOWMORNINGS copied! 10% off applied');
   };
 
-  const handleSelectPlan = (planName) => {
-    triggerToast(`${planName} plan selected!`);
+  const handleSelectPlan = (planInfo) => {
+    if (typeof planInfo === 'string') {
+      triggerToast(`${planInfo} plan selected!`);
+      return;
+    }
+    const { name, price, discountPercent, billingLabel } = planInfo;
+    triggerToast(`${name} (${billingLabel}) selected at ₹${price.toLocaleString('en-IN')}/mo — ${discountPercent}% off applied!`);
   };
 
   const handleCheckout = () => {
